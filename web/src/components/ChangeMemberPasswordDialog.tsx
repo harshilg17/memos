@@ -85,6 +85,10 @@ function ChangeMemberPasswordDialog({ open, onOpenChange, user, onSuccess }: Pro
               value={newPassword}
               onChange={handleNewPasswordChanged}
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="newPasswordAgain">{t("auth.repeat-new-password")}</Label>
@@ -95,6 +99,10 @@ function ChangeMemberPasswordDialog({ open, onOpenChange, user, onSuccess }: Pro
               value={newPasswordAgain}
               onChange={handleNewPasswordAgainChanged}
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
         </div>
         <DialogFooter>

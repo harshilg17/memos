@@ -109,6 +109,10 @@ function UpdateCustomizedProfileDialog({ open, onOpenChange, onSuccess }: Props)
           <div className="grid gap-2">
             <Label htmlFor="server-name">{t("setting.system-section.server-name")}</Label>
             <Input id="server-name" type="text" value={customProfile.title} onChange={handleNameChanged} placeholder="Enter server name" />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
 
           <div className="grid gap-2">
