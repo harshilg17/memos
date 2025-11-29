@@ -1,0 +1,25 @@
+{
+  "totals": {
+    "all": 31,
+    "firstParty": 31,
+    "vendor": 0
+  },
+  "byClassification": [
+    {
+      "type": "track",
+      "firstParty": 20,
+      "vendor": 0
+    },
+    {
+      "type": "collect",
+      "firstParty": 11,
+      "vendor": 0
+    }
+  ],
+  "topPaths": [
+    {
+      "path": "web",
+      "count": 31
+    }
+  ]
+}

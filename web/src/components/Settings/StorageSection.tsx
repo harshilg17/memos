@@ -186,6 +186,10 @@ const StorageSection = observer(() => {
               value={instanceStorageSetting.s3Config?.accessKeySecret}
               onChange={handleS3ConfigAccessKeySecretChanged}
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </SettingRow>
 
           <SettingRow label="Endpoint">

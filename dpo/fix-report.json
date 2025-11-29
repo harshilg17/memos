@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2025-11-29T17:02:15.660Z",
+  "filesUpdated": 9,
+  "noticesAdded": 10,
+  "consentGatesInserted": 0,
+  "entries": [
+    {
+      "file": "web/src/components/ChangeMemberPasswordDialog.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 2
+    },
+    {
+      "file": "web/src/components/CreateUserDialog.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    },
+    {
+      "file": "web/src/components/CreateWebhookDialog.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    },
+    {
+      "file": "web/src/components/PasswordSignInForm.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    },
+    {
+      "file": "web/src/components/UpdateAccountDialog.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 2
+    },
+    {
+      "file": "web/src/components/UpdateCustomizedProfileDialog.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    },
+    {
+      "file": "web/src/pages/SignUp.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    },
+    {
+      "file": "web/src/components/Settings/StorageSection.tsx",
+      "consentGatesInserted": 0,
+      "privacyNoticesAdded": 1
+    }
+  ],
+  "helperFiles": [],
+  "dryRun": false,
+  "changedFiles": [
+    "dpo/",
+    "web/src/components/ChangeMemberPasswordDialog.tsx",
+    "web/src/components/CreateUserDialog.tsx",
+    "web/src/components/CreateWebhookDialog.tsx",
+    "web/src/components/PasswordSignInForm.tsx",
+    "web/src/components/Settings/StorageSection.tsx",
+    "web/src/components/UpdateAccountDialog.tsx",
+    "web/src/components/UpdateCustomizedProfileDialog.tsx",
+    "web/src/pages/SignUp.tsx"
+  ]
+}
