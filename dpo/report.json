@@ -1,0 +1,885 @@
+{
+  "generatedAt": "2025-11-29T17:01:40.673Z",
+  "root": ".",
+  "detectedFramework": {
+    "framework": "vanilla",
+    "uiLibraries": []
+  },
+  "totals": {
+    "filesScanned": 237,
+    "findings": 31,
+    "nonCompliant": 31,
+    "analytics": 0,
+    "storage": 20
+  },
+  "findings": [
+    {
+      "file": "web/src/components/ChangeMemberPasswordDialog.tsx",
+      "line": 81,
+      "type": "password",
+      "snippet": "<Input\n              id=\"newPassword\"\n              type=\"password\"\n              placeholder={t(\"auth.new-password\")}\n              value={newPassword}\n              onChange={handleNewPasswordChanged}\n            />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (password) before obtaining valid consent.",
+      "recommendedAction": "Implement a consent mechanism to obtain user consent before collecting passwords.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/ChangeMemberPasswordDialog.tsx",
+      "line": 91,
+      "type": "password",
+      "snippet": "<Input\n              id=\"newPasswordAgain\"\n              type=\"password\"\n              placeholder={t(\"auth.repeat-new-password\")}\n              value={newPasswordAgain}\n              onChange={handleNewPasswordAgainChanged}\n            />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (password confirmation) before obtaining valid consent.",
+      "recommendedAction": "Ensure user consent is recorded before collecting any password confirmation data.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/CreateUserDialog.tsx",
+      "line": 99,
+      "type": "password",
+      "snippet": "<Input\n              id=\"password\"\n              type=\"password\"\n              placeholder={t(\"common.password\")}\n              autoComplete=\"off\"\n              value={user.password}\n              onChange={(e) =>\n                setPartialUser({\n                  password: e.target.value,\n                })\n              }\n            />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (password) before obtaining valid consent.",
+      "recommendedAction": "Add a consent prompt to ensure compliance before collecting user passwords.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/CreateWebhookDialog.tsx",
+      "line": 130,
+      "type": "name",
+      "snippet": "<Input\n              id=\"displayName\"\n              type=\"text\"\n              placeholder={t(\"setting.webhook-section.create-dialog.an-easy-to-remember-name\")}\n              value={state.displayName}\n              onChange={handleTitleInputChange}\n            />",
+      "status": "non-compliant",
+      "reason": "Name: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Name: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (display name) before obtaining valid consent.",
+      "recommendedAction": "Implement a consent mechanism to obtain user consent before collecting display names.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/DateTimeInput.tsx",
+      "line": 20,
+      "type": "dob",
+      "snippet": "<input\n      type=\"datetime-local\"\n      className={cn(\"px-1 bg-transparent rounded text-xs transition-all\", \"border-transparent outline-none focus:border-border\", \"border\")}\n      defaultValue={formatDate(value)}\n      onBlur={(e) => {\n        const inputValue = e.target.value;\n        if (inputValue) {\n          // note: inputValue must be compatible with JS Date.parse()\n          const date = dayjs(inputValue).toDate();\n          // Check if the date is valid.\n          if (!isNaN(date.getTime())) {\n            onChange(date);\n          } else {\n            toast.error(\"Invalid datetime format. Use format: 2023-12-31 23:59:59\");\n            e.target.value = formatDate(value);\n          }\n        }\n      }}\n      placeholder={DATE_TIME_FORMAT}\n    />",
+      "status": "non-compliant",
+      "reason": "Dob: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Dob: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (date of birth) before obtaining valid consent.",
+      "recommendedAction": "Ensure consent is obtained before collecting any date of birth information.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/PasswordSignInForm.tsx",
+      "line": 80,
+      "type": "password",
+      "snippet": "<Input\n            className=\"w-full bg-background h-10\"\n            type=\"password\"\n            readOnly={actionBtnLoadingState.isLoading}\n            placeholder={t(\"common.password\")}\n            value={password}\n            autoComplete=\"password\"\n            autoCapitalize=\"off\"\n            spellCheck={false}\n            onChange={handlePasswordInputChanged}\n            required\n          />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (password) before obtaining valid consent.",
+      "recommendedAction": "Implement a consent mechanism to ensure compliance before collecting passwords.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/UpdateAccountDialog.tsx",
+      "line": 190,
+      "type": "name",
+      "snippet": "<Input\n              id=\"displayName\"\n              value={state.displayName}\n              onChange={handleDisplayNameChanged}\n              disabled={instanceGeneralSetting.disallowChangeNickname}\n            />",
+      "status": "non-compliant",
+      "reason": "Name: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Name: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (display name) before obtaining valid consent.",
+      "recommendedAction": "Add a consent prompt to ensure compliance before collecting display names.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/UpdateAccountDialog.tsx",
+      "line": 202,
+      "type": "email",
+      "snippet": "<Input id=\"email\" type=\"email\" value={state.email} onChange={handleEmailChanged} />",
+      "status": "non-compliant",
+      "reason": "Email: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Email: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (email) before obtaining valid consent.",
+      "recommendedAction": "Ensure user consent is recorded before collecting email addresses.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/UpdateCustomizedProfileDialog.tsx",
+      "line": 111,
+      "type": "name",
+      "snippet": "<Input id=\"server-name\" type=\"text\" value={customProfile.title} onChange={handleNameChanged} placeholder=\"Enter server name\" />",
+      "status": "non-compliant",
+      "reason": "Name: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Name: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (server name) before obtaining valid consent.",
+      "recommendedAction": "Implement a consent mechanism to obtain user consent before collecting server names.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/components/UserMenu.tsx",
+      "line": 62,
+      "type": "tracking-storage",
+      "snippet": "localStorage.removeItem(key)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/pages/SignUp.tsx",
+      "line": 99,
+      "type": "password",
+      "snippet": "<Input\n                    className=\"w-full bg-background h-10\"\n                    type=\"password\"\n                    readOnly={actionBtnLoadingState.isLoading}\n                    placeholder={t(\"common.password\")}\n                    value={password}\n                    autoComplete=\"password\"\n                    autoCapitalize=\"off\"\n                    spellCheck={false}\n                    onChange={handlePasswordInputChanged}\n                    required\n                  />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data (password) before obtaining valid consent.",
+      "recommendedAction": "Add a consent prompt to ensure compliance before collecting user passwords.",
+      "grouping": "Data Collection"
+    },
+    {
+      "file": "web/src/store/base-store.ts",
+      "line": 124,
+      "type": "tracking-storage",
+      "snippet": "localStorage.getItem(config.persistence.key)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/store/base-store.ts",
+      "line": 145,
+      "type": "tracking-storage",
+      "snippet": "localStorage.setItem(config.persistence.key, data)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/store/base-store.ts",
+      "line": 157,
+      "type": "tracking-storage",
+      "snippet": "localStorage.removeItem(config.persistence.key)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/store/view.ts",
+      "line": 56,
+      "type": "tracking-storage",
+      "snippet": "localStorage.setItem(\n        LOCAL_STORAGE_KEY,\n        JSON.stringify({\n          orderByTimeAsc: this.orderByTimeAsc,\n          layout: this.layout,\n        }),\n      )",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/store/view.ts",
+      "line": 77,
+      "type": "tracking-storage",
+      "snippet": "localStorage.getItem(LOCAL_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/store/view.ts",
+      "line": 125,
+      "type": "tracking-storage",
+      "snippet": "localStorage.removeItem(LOCAL_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 41,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(stateData))",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 57,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.getItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 68,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Ensure that tracking or storage actions are only executed after obtaining user consent.",
+      "grouping": "Data Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 75,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 80,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 87,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 98,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.getItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 105,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/oauth.ts",
+      "line": 109,
+      "type": "tracking-storage",
+      "snippet": "sessionStorage.removeItem(STATE_STORAGE_KEY)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/theme.ts",
+      "line": 65,
+      "type": "tracking-storage",
+      "snippet": "localStorage.getItem(\"memos-theme\")",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/utils/theme.ts",
+      "line": 110,
+      "type": "tracking-storage",
+      "snippet": "localStorage.setItem(\"memos-theme\", validTheme)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/components/MemoEditor/index.tsx",
+      "line": 86,
+      "type": "tracking-storage",
+      "snippet": "localStorage.removeItem(contentCacheKey)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/components/MemoEditor/index.tsx",
+      "line": 283,
+      "type": "tracking-storage",
+      "snippet": "localStorage.removeItem(contentCacheKey)",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to ensure that tracking storage operations only occur after user consent is obtained.",
+      "grouping": "Tracking"
+    },
+    {
+      "file": "web/src/components/Settings/StorageSection.tsx",
+      "line": 183,
+      "type": "password",
+      "snippet": "<Input\n              className=\"w-64\"\n              type=\"password\"\n              value={instanceStorageSetting.s3Config?.accessKeySecret}\n              onChange={handleS3ConfigAccessKeySecretChanged}\n            />",
+      "status": "non-compliant",
+      "reason": "Password: Collects personal data before recording valid consent.",
+      "problems": [
+        {
+          "problem": "Password: Collecting personal data requires explicit consent (GDPR Art. 6, DPDP Sec. 4)."
+        }
+      ],
+      "classification": "collect",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "Consent Enforcement",
+        "Data Minimization"
+      ],
+      "agentSummary": "Collects personal data before recording valid consent.",
+      "recommendedAction": "Ensure that personal data collection is preceded by obtaining explicit user consent, and implement a consent management system.",
+      "grouping": "Data Collection"
+    }
+  ]
+}

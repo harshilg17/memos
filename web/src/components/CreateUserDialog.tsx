@@ -108,6 +108,10 @@ function CreateUserDialog({ open, onOpenChange, user: initialUser, onSuccess }: 
                 })
               }
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
           <div className="grid gap-2">
             <Label>{t("common.role")}</Label>
