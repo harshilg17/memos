@@ -134,6 +134,10 @@ function CreateWebhookDialog({ open, onOpenChange, webhookName, onSuccess }: Pro
               value={state.displayName}
               onChange={handleTitleInputChange}
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="url">

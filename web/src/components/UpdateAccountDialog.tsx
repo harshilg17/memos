@@ -193,6 +193,10 @@ function UpdateAccountDialog({ open, onOpenChange, onSuccess }: Props) {
               onChange={handleDisplayNameChanged}
               disabled={instanceGeneralSetting.disallowChangeNickname}
             />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="email">
@@ -200,6 +204,10 @@ function UpdateAccountDialog({ open, onOpenChange, onSuccess }: Props) {
               <span className="text-sm text-muted-foreground ml-1">({t("setting.account-section.email-note")})</span>
             </Label>
             <Input id="email" type="email" value={state.email} onChange={handleEmailChanged} />
+            {/* added by PIKit: privacy notice */}
+            <p className="pikit-privacy-notice">
+              We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+            </p>
           </div>
           <div className="grid gap-2">
             <Label htmlFor="description">{t("common.description")}</Label>

@@ -108,6 +108,10 @@ const SignUp = observer(() => {
                     onChange={handlePasswordInputChanged}
                     required
                   />
+                  {/* added by PIKit: privacy notice */}
+                  <p className="pikit-privacy-notice">
+                    We only use this data as described in our <a href="/privacy.html">privacy notice</a>.
+                  </p>
                 </div>
               </div>
               <div className="flex flex-row justify-end items-center w-full mt-6">
